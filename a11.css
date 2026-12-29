@@ -1,0 +1,69 @@
+.sawt-a11-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 16px;
+  padding: 8px 12px;
+  max-width: fit-content;
+  background: #efe5d1;
+  border: 1.5px solid #d5c3a3;
+  border-radius: 999px;
+}
+
+.sawt-a11-bar button {
+  border: none;
+  background: transparent;
+  color: #3a2417;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sawt-a11-bar button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #6d341d, #4a2111);
+  color: #fff;
+}
+
+/* وضع الديسلكسيا: خلفية دافئة ومسافات أوسع من غير تغيير تركيب الكلمات */
+body.mode-dyslexia {
+  background: #fbf3db !important;
+  word-spacing: 0.35em;
+  line-height: 2.2;
+}
+
+/* وضع الصم: شريط بصري هادئ يظهر تحت الشريط */
+#sawtDeafNote {
+  display: none;
+  margin: 0 auto 14px;
+  padding: 8px 16px;
+  max-width: fit-content;
+  background: #fffdf8;
+  border: 1.5px solid #d5c3a3;
+  border-radius: 14px;
+  color: #4a2111;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+body.mode-deaf #sawtDeafNote {
+  display: block;
+}
+
+/* وضع المكفوفين: تباين عالٍ وتكبير وإطار تركيز واضح */
+body.mode-blind,
+body.mode-blind main,
+body.mode-blind section,
+body.mode-blind div {
+  background-color: #0b0b0b !important;
+  color: #ffeb3b !important;
+  border-color: #ffeb3b !important;
+}
+body.mode-blind {
+  font-size: 115%;
+}
+body.mode-blind :focus-visible {
+  outline: 4px solid #00e5ff !important;
+  outline-offset: 3px;
+}

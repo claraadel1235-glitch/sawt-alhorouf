@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صوت الحروف — منصة القراءة البصرية والصوتية</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="a11.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>صوت الحروف</h1>
+      <p class="hero-desc">مرّر على أي كلمة أو شغّل الجملة كاملة: الحرف ← التشكيل ← الكلمة ← الجملة</p>
+      <div class="comfort-bar" aria-label="إعدادات الخط والتباعد">
+        <button id="fontMinusBtn" type="button" class="btn-soft" aria-label="تصغير الخط">أ-</button>
+        <button id="fontPlusBtn" type="button" class="btn-soft" aria-label="تكبير الخط">أ+</button>
+        <button id="spacingBtn" type="button" class="btn-soft">تباعد مريح: مفعّل</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel editor-panel" aria-labelledby="editorTitle">
+        <h2 id="editorTitle" class="panel-title-top">منصة الكتابة والتدريب</h2>
+
+        <div class="preset-wrapper" id="presetWrapper">
+  <div class="voice-switch-popup" id="voiceSwitchPopup" role="group" aria-label="اختيار الصوت">
+    <button type="button" class="voice-choice active-voice" data-voice="teacher">صوت المعلم</button>
+    <button type="button" class="voice-choice" data-voice="ai">الصوت الآلي (AI)</button>
+  </div>
+
+  <div class="presets">
+    <button type="button" class="preset-btn active-preset" data-text="كَتَبَ الطِّفْلُ دَرْسَهُ، ثُمَّ قَرَأَ القِصَّةَ.">جملة 1</button>
+    <button type="button" class="preset-btn" data-text="مُعَلِّمٌ مُخْلِصٌ يُسَاعِدُ الجَمِيعَ.">جملة 2</button>
+    <button type="button" class="preset-btn" data-text="القِرَاءَةُ نُورٌ يَفْتَحُ أَبْوَابَ العِلْمِ.">جملة 3</button>
+  </div>
+</div>
+
+
+        <label for="sentenceInput" class="sr-only">اكتبي الكلمة أو الجملة العربية هنا</label>
+        <textarea id="sentenceInput" rows="3" placeholder="اكتبي أي كلمة أو جملة عربية مشكّلة هنا...">كَتَبَ الطِّفْلُ دَرْسَهُ، ثُمَّ قَرَأَ القِصَّةَ.</textarea>
+
+        <div class="action-row">
+          <button id="loadBtn" type="button" class="btn-primary">اعرض النص</button>
+          <button id="readDirectBtn" type="button" class="btn-direct">اقرأ الجملة مرة واحدة</button>
+          <button id="playSentenceBtn" type="button" class="btn-primary">اقرأ بالمراحل</button>
+          <button id="pauseBtn" type="button" class="btn-soft">إيقاف مؤقت</button>
+          <button id="stopBtn" type="button" class="btn-stop">إيقاف</button>
+
+          <label class="speed-control" for="speedSelect">
+            السرعة
+            <select id="speedSelect">
+              <option value="1.45">بطيئة جداً</option>
+              <option value="1.2">بطيئة</option>
+              <option value="1" selected>متوسطة</option>
+              <option value="0.75">سريعة</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel stage-panel" aria-labelledby="stageTitle">
+        <h2 id="stageTitle" class="stage-title-center">مساحة القراءة التفاعلية</h2>
+
+        <div class="steps-bar" aria-label="مراحل القراءة">
+          <span class="step-pill" data-step="1">1. الحروف</span>
+          <span class="step-pill" data-step="2">2. التشكيل</span>
+          <span class="step-pill" data-step="3">3. الكلمة</span>
+          <span class="step-pill" data-step="4">4. الجملة</span>
+        </div>
+
+        <div id="sentenceStage" class="sentence-stage" aria-live="polite"></div>
+      </section>
+
+      <section class="visual-panel" aria-label="لوحة الإشارة البصرية للصم وضعاف السمع">
+        <article class="info-card">
+          <span class="card-label">المرحلة الحالية</span>
+          <strong id="stageName" class="card-value">جاهز</strong>
+        </article>
+
+        <article class="info-card">
+          <span class="card-label">الحرف أو المقطع</span>
+          <strong id="activeToken" class="card-value token-big">—</strong>
+        </article>
+
+        <article class="info-card">
+          <span class="card-label">الحركة والتشكيل</span>
+          <strong id="harakaInfo" class="card-value">—</strong>
+        </article>
+
+        <article class="info-card sign-card">
+          <span class="card-label">إشارة الحرف البصرية</span>
+          <img id="signImage" class="sign-img" alt="إشارة الحرف بلغة الإشارة العربية" hidden>
+          <strong id="signFallback" class="card-value">—</strong>
+        </article>
+      </section>
+    </main>
+
+    <footer class="bottom-area">
+      <aside class="alert-box" aria-label="تنبيه الاستخدام">
+        <strong class="alert-title">تنبيه</strong>
+        <p>قفي بالماوس على الكلمة أو اضغطي عليها لتفكيكها</p>
+      </aside>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+    <script src="a11.js"></script>
+</body>
+</html>
